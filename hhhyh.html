@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>آلة حاسبة</title>
+<style>
+body {
+    font-family: "Cairo", sans-serif;
+    background: linear-gradient(120deg, #0d0d0d, #004aad);
+    color: white;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.calculator {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 20px;
+    border-radius: 8px;
+    border: none;
+    text-align: right;
+}
+button {
+    width: 22%;
+    padding: 15px;
+    margin: 5px 1%;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #00bcd4;
+    color: white;
+    font-weight: bold;
+}
+button:hover { background-color: #008c9e; }
+</style>
+</head>
+<body>
+<div class="calculator">
+    <input type="text" id="display" placeholder="0" disabled>
+    <div>
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button onclick="appendOperator('/')">÷</button>
+    </div>
+    <div>
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button onclick="appendOperator('*')">×</button>
+    </div>
+    <div>
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button onclick="appendOperator('-')">-</button>
+    </div>
+    <div>
+        <button onclick="appendNumber('0')">0</button>
+        <button onclick="appendNumber('.')">.</button>
+        <button onclick="calculateResult()">=</button>
+        <button onclick="appendOperator('+')">+</button>
+    </div>
+    <div>
+        <button style="width: 96%;" onclick="clearDisplay()">C</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById('display');
+
+function appendNumber(num) {
+    if(display.value === "0") display.value = num;
+    else display.value += num;
+}
+
+function appendOperator(op) {
+    if(display.value !== "" && !"+-*/".includes(display.value.slice(-1))) {
+        display.value += op;
+    }
+}
+
+function calculateResult() {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        alert("عملية غير صالحة");
+    }
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+</script>
+</body>
+</html>
